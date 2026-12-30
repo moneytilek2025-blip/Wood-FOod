@@ -1,0 +1,6 @@
+{
+  "name": "WOOD FOOD",
+  "description": "More Than Food. It's an Experience. A contemporary luxury restaurant blending European, American, and Asian culinary craft over open wood fire.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

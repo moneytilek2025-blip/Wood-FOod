@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #080807;
+  --color-wood: #21170F;
+  --color-wood-deep: #140E0A;
+  --color-graphite: #171717;
+  --color-graphite-soft: #1F1D1B;
+  --color-gold: #C9A15B;
+  --color-gold-bright: #DFBD7C;
+  --color-gold-muted: #9D7D43;
+  --color-cream: #F1E8D8;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --wf-bg: #080807;
+  --wf-wood: #21170F;
+  --wf-surface: #12110F;
+  --wf-gold: #C9A15B;
+  --wf-gold-line: rgba(201, 161, 91, 0.34);
+  --wf-gold-line-strong: rgba(201, 161, 91, 0.68);
+  --wf-cream: #F1E8D8;
+}
+
+html {
+  background-color: var(--wf-bg);
+  color: var(--wf-cream);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--wf-bg);
+  color: var(--wf-cream);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle smoked oak wood grain ambience inspired by luxury dark interiors */
+.bg-wood-ambient {
+  background-color: #080807;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(33, 23, 15, 0.58) 0%, transparent 72%),
+    radial-gradient(ellipse 60% 40% at 15% 55%, rgba(201, 161, 91, 0.045) 0%, transparent 70%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.008) 0px,
+      rgba(255, 255, 255, 0.008) 1px,
+      transparent 1px,
+      transparent 44px
+    );
+}
+
+.bg-wood-panel {
+  background-color: #0F0D0B;
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(33, 23, 15, 0.45) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(23, 21, 18, 0.92) 0%, rgba(11, 10, 9, 0.98) 100%);
+}
+
+/* Architectural gold frame with subtle beveled / notched corner accents */
+.gold-frame {
+  position: relative;
+  border: 1px solid var(--wf-gold-line);
+}
+
+.gold-frame::before,
+.gold-frame::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--wf-gold), var(--wf-gold)) top left / 14px 1px no-repeat,
+    linear-gradient(var(--wf-gold), var(--wf-gold)) top left / 1px 14px no-repeat,
+    linear-gradient(var(--wf-gold), var(--wf-gold)) top right / 14px 1px no-repeat,
+    linear-gradient(var(--wf-gold), var(--wf-gold)) top right / 1px 14px no-repeat,
+    linear-gradient(var(--wf-gold), var(--wf-gold)) bottom left / 14px 1px no-repeat,
+    linear-gradient(var(--wf-gold), var(--wf-gold)) bottom left / 1px 14px no-repeat,
+    linear-gradient(var(--wf-gold), var(--wf-gold)) bottom right / 14px 1px no-repeat,
+    linear-gradient(var(--wf-gold), var(--wf-gold)) bottom right / 1px 14px no-repeat;
+  opacity: 0.72;
+  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-frame-interactive:hover::before,
+.gold-frame-interactive:hover::after {
+  opacity: 1;
+}
+
+.gold-frame-interactive {
+  transition:
+    border-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-frame-interactive:hover {
+  border-color: var(--wf-gold-line-strong);
+  box-shadow: 0 22px 54px -20px rgba(0, 0, 0, 0.85), 0 0 32px -12px rgba(201, 161, 91, 0.22);
+}
+
+/* Luxury gold divider hairline */
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 161, 91, 0.55) 28%,
+    rgba(201, 161, 91, 0.85) 50%,
+    rgba(201, 161, 91, 0.55) 72%,
+    transparent 100%
+  );
+}
+
+/* Gold shimmer CTA */
+.btn-gold-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #D9B46F 0%, #C9A15B 55%, #B18842 100%);
+  color: #080807;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms ease, filter 260ms ease;
+}
+
+.btn-gold-primary:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 10px 28px -8px rgba(201, 161, 91, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-gold-primary:active {
+  transform: translateY(0);
+}
+
+.btn-gold-outline {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(201, 161, 91, 0.65);
+  color: #F1E8D8;
+  background-color: rgba(8, 8, 7, 0.42);
+  transition:
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gold-outline:hover {
+  background-color: rgba(201, 161, 91, 0.14);
+  border-color: #DFBD7C;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Subtle backlit rising steam above the hot hero steak */
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) translateX(0) scaleX(0.9);
+  }
+  28% {
+    opacity: 0.24;
+  }
+  65% {
+    opacity: 0.14;
+    transform: translateY(-58px) translateX(10px) scaleX(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120px) translateX(-6px) scaleX(1.38);
+  }
+}
+
+.steam-wisp {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(241, 232, 216, 0.26) 0%, rgba(201, 161, 91, 0.08) 45%, transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
+  animation: steamRise 7.5s ease-in-out infinite;
+}
+
+.steam-wisp-delay-1 {
+  animation-delay: -2.4s;
+  animation-duration: 8.6s;
+}
+
+.steam-wisp-delay-2 {
+  animation-delay: -5.1s;
+  animation-duration: 9.4s;
+}
+
+@keyframes cartBounce {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.24);
+  }
+  70% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-cart-bounce {
+  animation: cartBounce 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-menu-item {
+  animation: fadeSlideIn 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080807;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C2319;
+  border: 2px solid #080807;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A15B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .steam-wisp,
+  .animate-cart-bounce,
+  .animate-menu-item {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
